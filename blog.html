@@ -190,7 +190,7 @@
 
         async function loadPosts() {
             try {
-                const response = await fetch('posts.json');
+                const response = await fetch(`posts.json?v=${Date.now()}`, { cache: 'no-store' });
                 if (!response.ok) throw new Error('No se pudo cargar posts.json');
                 loadedPosts = await response.json();
 
